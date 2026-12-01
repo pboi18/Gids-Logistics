@@ -6,10 +6,13 @@ import {
   HowItWorksPageContent,
   ServicesPageContent,
 } from "@/components/information-pages";
+import { ContactPageContent } from "@/components/contact-page";
+import { isEnquiryType } from "@/components/enquiry-form-shared";
 import { pageTitles } from "@/components/site-config";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 const pageMetadata: Record<string, Metadata> = {
@@ -33,6 +36,11 @@ const pageMetadata: Record<string, Metadata> = {
     description:
       "How to request courier pickup and delivery in Calabar and Uyo, with availability and fees confirmed before booking.",
   },
+  contact: {
+    title: "Contact",
+    description:
+      "Contact GIDS Logistics about courier and delivery requests in Calabar and Uyo.",
+  },
 };
 
 export function generateStaticParams() {
@@ -47,11 +55,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return pageMetadata[slug] ?? { title };
 }
 
-export default async function SitePage({ params }: PageProps) {
+export default async function SitePage({ params, searchParams }: PageProps) {
   const { slug } = await params;
   const title = pageTitles[slug];
 
   if (!title) notFound();
+
+  if (slug === "contact") {
+    const query = await searchParams;
+    const requestedType = Array.isArray(query.type) ? query.type[0] : query.type;
+    const initialType = isEnquiryType(requestedType) ? requestedType : "delivery";
+    return <ContactPageContent key={initialType} initialType={initialType} />;
+  }
 
   if (slug === "about") return <AboutPageContent />;
   if (slug === "services") return <ServicesPageContent />;

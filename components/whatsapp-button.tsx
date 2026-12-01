@@ -6,6 +6,7 @@ type WhatsAppButtonProps = {
   destination?: string;
   packageType?: string;
   preferredDate?: string;
+  message?: string;
   className?: string;
 };
 
@@ -15,9 +16,10 @@ export function WhatsAppButton({
   destination = "",
   packageType = "",
   preferredDate = "",
+  message: customMessage,
   className = "",
 }: WhatsAppButtonProps) {
-  const message = [
+  const message = customMessage ?? [
     "Hello GIDS Logistics, I would like to request a delivery quote.",
     `Pickup location: ${pickupLocation}`,
     `Destination: ${destination}`,
