@@ -11,36 +11,36 @@ import {
 } from "@/components/information-pages";
 import { ContactPageContent } from "@/components/contact-page";
 import { isEnquiryType } from "@/components/enquiry-form-shared";
-import { pageTitles } from "@/components/site-config";
+import { createNotFoundMetadata, createSeoMetadata, pageTitles } from "@/components/site-config";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-const pageMetadata: Record<string, Metadata> = {
+const pageMetadata: Record<string, { title: string; description: string }> = {
   about: {
-    title: "About",
+    title: "About GIDS Logistics | Calabar & Uyo",
     description:
-      "About GIDS Logistics, a Nigerian courier and delivery service company with direct operations in Calabar and Uyo.",
+      "GIDS Logistics is a Nigerian courier and delivery service company serving individuals, online vendors and businesses in Calabar and Uyo.",
   },
   services: {
-    title: "Services",
+    title: "Courier Services in Calabar & Uyo | GIDS Logistics",
     description:
-      "Courier and delivery services in Calabar and Uyo for individuals, online vendors and businesses.",
+      "Reliable pickup and delivery for individuals, online vendors and businesses in Calabar and Uyo.",
   },
   coverage: {
-    title: "Coverage",
+    title: "Delivery Coverage in Calabar & Uyo | GIDS Logistics",
     description:
-      "Direct pickup and doorstep delivery coverage in Calabar and Uyo, with selected destinations handled through third-party arrangements.",
+      "Direct pickup and doorstep delivery in Calabar and Uyo, with selected destinations handled through third-party arrangements.",
   },
   "how-it-works": {
-    title: "How It Works",
+    title: "How GIDS Delivery Works | Calabar & Uyo",
     description:
-      "How to request courier pickup and delivery in Calabar and Uyo, with availability and fees confirmed before booking.",
+      "Request courier pickup and delivery in Calabar and Uyo, with availability and fees confirmed before booking.",
   },
   waybill: {
-    title: "Waybill Deliveries",
+    title: "Waybill Delivery | GIDS Logistics",
     description:
       "Waybill delivery arrangements for selected destinations outside Calabar and Uyo through third-party transport.",
   },
@@ -50,12 +50,12 @@ const pageMetadata: Record<string, Metadata> = {
       "Delivery arrangements for online vendors and businesses in Calabar and Uyo.",
   },
   faqs: {
-    title: "Frequently Asked Questions",
+    title: "GIDS Logistics FAQs | Calabar & Uyo",
     description:
       "Answers about GIDS Logistics delivery services, coverage in Calabar and Uyo, and waybill arrangements.",
   },
   contact: {
-    title: "Contact",
+    title: "Contact GIDS Logistics | Calabar & Uyo",
     description:
       "Contact GIDS Logistics about courier and delivery requests in Calabar and Uyo.",
   },
@@ -67,10 +67,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const title = pageTitles[slug];
+  const page = pageMetadata[slug];
 
-  if (!title) return {};
-  return pageMetadata[slug] ?? { title };
+  if (!page) return createNotFoundMetadata();
+  return createSeoMetadata(page.title, page.description, `/${slug}`);
 }
 
 export default async function SitePage({ params, searchParams }: PageProps) {
@@ -94,10 +94,5 @@ export default async function SitePage({ params, searchParams }: PageProps) {
   if (slug === "partner-with-us") return <PartnershipPageContent />;
   if (slug === "faqs") return <FaqPageContent />;
 
-  return (
-    <section className="page-placeholder" aria-labelledby="page-title">
-      <h1 id="page-title">{title}</h1>
-      <h2>{title} page coming soon</h2>
-    </section>
-  );
+  return notFound();
 }

@@ -1,3 +1,64 @@
+import type { Metadata } from "next";
+
+export const SITE_ORIGIN = "https://www.gidslogistics.com";
+export const HERO_IMAGE_PATH = "/images/gids-hero-banner.jpg";
+export const HERO_IMAGE_ALT = "GIDS Logistics delivery rider with a motorcycle";
+export const HOME_PAGE_TITLE = "Courier & Delivery in Calabar & Uyo | GIDS Logistics";
+export const HOME_PAGE_DESCRIPTION =
+  "Reliable pickup and delivery services for individuals, online vendors and businesses in Calabar and Uyo.";
+
+export const NOT_FOUND_TITLE = "Page Not Found | GIDS Logistics";
+export const NOT_FOUND_DESCRIPTION = "The page you are looking for could not be found.";
+
+export function createNotFoundMetadata(): Metadata {
+  const heroImageUrl = new URL(HERO_IMAGE_PATH, SITE_ORIGIN).toString();
+
+  return {
+    title: { absolute: NOT_FOUND_TITLE },
+    description: NOT_FOUND_DESCRIPTION,
+    robots: { index: false, follow: true },
+    openGraph: {
+      type: "website",
+      siteName: "GIDS Logistics",
+      title: NOT_FOUND_TITLE,
+      description: NOT_FOUND_DESCRIPTION,
+      images: [{ url: heroImageUrl, alt: HERO_IMAGE_ALT }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: NOT_FOUND_TITLE,
+      description: NOT_FOUND_DESCRIPTION,
+      images: [{ url: heroImageUrl, alt: HERO_IMAGE_ALT }],
+    },
+  };
+}
+
+export function createSeoMetadata(title: string, description: string, pathname: string): Metadata {
+  const canonicalUrl = new URL(pathname, SITE_ORIGIN).toString();
+  const heroImageUrl = new URL(HERO_IMAGE_PATH, SITE_ORIGIN).toString();
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      type: "website",
+      locale: "en_NG",
+      siteName: "GIDS Logistics",
+      title,
+      description,
+      url: canonicalUrl,
+      images: [{ url: heroImageUrl, alt: HERO_IMAGE_ALT }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [{ url: heroImageUrl, alt: HERO_IMAGE_ALT }],
+    },
+  };
+}
+
 export const primaryNavigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contactPhone, footerNavigation, socialLinks } from "@/components/site-config";
+import { contactPhone, footerNavigation, socialLinks, whatsappPhone } from "@/components/site-config";
 
 export function SiteFooter() {
   return (
@@ -14,9 +14,9 @@ export function SiteFooter() {
         </div>
 
         <div className="site-footer__contact">
-          <a href={`tel:+234${contactPhone.slice(1)}`}>{contactPhone}</a>
+          <a href={`tel:${contactPhone}`}>{contactPhone}</a>
           <a
-            href="https://wa.me/2349035775815"
+            href={`https://wa.me/${whatsappPhone}`}
             target="_blank"
             rel="noopener noreferrer"
           >

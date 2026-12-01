@@ -118,7 +118,7 @@ function WhyChooseSection() {
             src="/images/gids-about-banner.jpg"
             alt="GIDS Logistics team member ready for a delivery"
             fill
-            sizes="(max-width: 760px) 100vw, 45vw"
+            sizes="(max-width: 680px) calc(100vw - 2.25rem), (max-width: 1440px) 39vw, 560px"
           />
         </figure>
         <div className="why-content">

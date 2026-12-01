@@ -1,14 +1,38 @@
 import type { Metadata, Viewport } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import {
+  createSeoMetadata,
+  directServiceCities,
+  HOME_PAGE_DESCRIPTION,
+  HOME_PAGE_TITLE,
+  SITE_ORIGIN,
+  socialLinks,
+} from "@/components/site-config";
 import "./globals.css";
 
+const homeSeo = createSeoMetadata(HOME_PAGE_TITLE, HOME_PAGE_DESCRIPTION, "/");
+
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "GIDS Logistics",
+  telephone: "+2349035775815",
+  url: SITE_ORIGIN,
+  logo: `${SITE_ORIGIN}/images/gids-logo.jpg`,
+  sameAs: socialLinks.map((social) => social.href),
+  areaServed: directServiceCities.map((name) => ({ "@type": "City", name })),
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "GIDS Logistics",
+    default: HOME_PAGE_TITLE,
     template: "%s | GIDS Logistics",
   },
-  description: "GIDS Logistics delivery service.",
+  description: HOME_PAGE_DESCRIPTION,
+  openGraph: homeSeo.openGraph,
+  twitter: homeSeo.twitter,
   icons: { icon: "/favicon.jpg" },
 };
 
@@ -22,8 +46,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <SiteFooter />
       </body>
     </html>

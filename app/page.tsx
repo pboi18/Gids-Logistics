@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import { HomePage } from "@/components/home-page";
+import {
+  createSeoMetadata,
+  HOME_PAGE_DESCRIPTION,
+  HOME_PAGE_TITLE,
+} from "@/components/site-config";
 
-export const metadata: Metadata = {
-  title: "Courier and Delivery Services in Calabar and Uyo",
-  description:
-    "GIDS Logistics provides courier and delivery services for individuals, online vendors, and businesses in Calabar and Uyo.",
-};
+export const metadata = createSeoMetadata(HOME_PAGE_TITLE, HOME_PAGE_DESCRIPTION, "/");
 
 export default function Page() {
   return <HomePage />;

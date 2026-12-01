@@ -458,7 +458,7 @@ export function FaqPageContent() {
           <div className="faq-list">
             {faqEntries.map((entry) => (
               <details className="faq-item" key={entry.question}>
-                <summary>{entry.question}</summary>
+                <summary><h2>{entry.question}</h2></summary>
                 <div className="faq-answer"><FaqAnswer entry={entry} /></div>
               </details>
             ))}

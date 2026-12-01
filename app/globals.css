@@ -32,6 +32,8 @@ body { min-height: 100vh; margin: 0; background: var(--soft-white); }
 a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--brand-red); outline-offset: 4px; }
+.skip-link { position: fixed; z-index: 100; top: .75rem; left: .75rem; transform: translateY(calc(-100% - 1rem)); border: 2px solid var(--soft-white); background: var(--charcoal); padding: .75rem 1rem; color: var(--soft-white); font-weight: 600; }
+.skip-link:focus-visible { transform: translateY(0); }
 
 .site-header {
   position: sticky;
@@ -78,6 +80,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .home-section { padding-block: clamp(4rem, 8vw, 7rem); }
 .home-section--light { background: var(--soft-white); color: var(--charcoal); }
 .home-section--dark { background: var(--charcoal); color: var(--soft-white); }
+.home-section--dark .section-kicker, .process-steps--dark li::before { color: #ff7883; }
 .section-heading { max-width: 780px; margin-bottom: 2rem; }
 .section-heading h2, .why-content h2, .same-day h2, .coverage-grid h2, .partnerships h2, .final-cta h2 { max-width: 760px; font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.06; }
 .location-grid, .service-grid { display: grid; grid-template-columns: 1fr; gap: .85rem; }
@@ -147,6 +150,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .faq-item { border: 1px solid var(--line); background: var(--soft-white); }
 .faq-item summary { display: flex; min-height: 4rem; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; cursor: pointer; font-weight: 650; line-height: 1.45; list-style: none; }
 .faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary h2 { margin: 0; font-family: inherit; font-size: 1rem; font-weight: inherit; line-height: 1.45; }
 .faq-item summary::after { color: var(--brand-red); content: "+"; font-size: 1.4rem; font-weight: 500; }
 .faq-item[open] summary::after { content: "−"; }
 .faq-item summary:focus-visible { outline: 3px solid var(--brand-red); outline-offset: 3px; }
@@ -156,9 +160,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .booking-note { margin: 1.5rem 0 0; color: #555; line-height: 1.7; }
 .page-cta { padding-block: 2.5rem; }
 .page-cta__actions { display: flex; flex-wrap: wrap; gap: .7rem; }
-.page-placeholder { display: flex; min-height: 44svh; flex-direction: column; align-items: flex-start; justify-content: center; padding: 5.5rem var(--page-gutter); }
-.page-placeholder h1 { margin: 0; font-family: "Oswald", sans-serif; font-size: clamp(2.75rem, 7vw, 5rem); font-weight: 600; line-height: 1; }
-.page-placeholder h2 { margin: 1.25rem 0 0; border-left: 3px solid var(--brand-red); padding-left: .8rem; font-size: clamp(1rem, 2.4vw, 1.25rem); font-weight: 400; }
+  .not-found-page { display: flex; min-height: 50svh; align-items: center; }
+.not-found-page__inner { padding-block: clamp(4rem, 8vw, 7rem); }
+.not-found-page h1 { max-width: 900px; margin: 0; font-family: "Oswald", sans-serif; font-size: clamp(2.75rem, 7vw, 5rem); font-weight: 600; line-height: 1; }
+.not-found-page__message { max-width: 620px; margin: 1.1rem 0 0; color: rgb(243 243 243 / 86%); line-height: 1.7; }
+.not-found-page__actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.7rem; }
 
 .site-footer { border-top: 1px solid var(--line); background: var(--soft-white); }
 .site-footer__inner { display: grid; width: min(100%, 1440px); grid-template-columns: 1fr; gap: 1.75rem; margin: 0 auto; padding: 2rem var(--page-gutter) 2.5rem; }
