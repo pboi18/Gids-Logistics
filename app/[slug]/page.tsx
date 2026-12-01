@@ -5,6 +5,9 @@ import {
   CoveragePageContent,
   HowItWorksPageContent,
   ServicesPageContent,
+  WaybillPageContent,
+  PartnershipPageContent,
+  FaqPageContent,
 } from "@/components/information-pages";
 import { ContactPageContent } from "@/components/contact-page";
 import { isEnquiryType } from "@/components/enquiry-form-shared";
@@ -35,6 +38,21 @@ const pageMetadata: Record<string, Metadata> = {
     title: "How It Works",
     description:
       "How to request courier pickup and delivery in Calabar and Uyo, with availability and fees confirmed before booking.",
+  },
+  waybill: {
+    title: "Waybill Deliveries",
+    description:
+      "Waybill delivery arrangements for selected destinations outside Calabar and Uyo through third-party transport.",
+  },
+  "partner-with-us": {
+    title: "Partner With GIDS Logistics",
+    description:
+      "Delivery arrangements for online vendors and businesses in Calabar and Uyo.",
+  },
+  faqs: {
+    title: "Frequently Asked Questions",
+    description:
+      "Answers about GIDS Logistics delivery services, coverage in Calabar and Uyo, and waybill arrangements.",
   },
   contact: {
     title: "Contact",
@@ -72,6 +90,9 @@ export default async function SitePage({ params, searchParams }: PageProps) {
   if (slug === "services") return <ServicesPageContent />;
   if (slug === "coverage") return <CoveragePageContent />;
   if (slug === "how-it-works") return <HowItWorksPageContent />;
+  if (slug === "waybill") return <WaybillPageContent />;
+  if (slug === "partner-with-us") return <PartnershipPageContent />;
+  if (slug === "faqs") return <FaqPageContent />;
 
   return (
     <section className="page-placeholder" aria-labelledby="page-title">
