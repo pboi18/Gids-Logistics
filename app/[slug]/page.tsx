@@ -1,9 +1,38 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import {
+  AboutPageContent,
+  CoveragePageContent,
+  HowItWorksPageContent,
+  ServicesPageContent,
+} from "@/components/information-pages";
 import { pageTitles } from "@/components/site-config";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
+};
+
+const pageMetadata: Record<string, Metadata> = {
+  about: {
+    title: "About",
+    description:
+      "About GIDS Logistics, a Nigerian courier and delivery service company with direct operations in Calabar and Uyo.",
+  },
+  services: {
+    title: "Services",
+    description:
+      "Courier and delivery services in Calabar and Uyo for individuals, online vendors and businesses.",
+  },
+  coverage: {
+    title: "Coverage",
+    description:
+      "Direct pickup and doorstep delivery coverage in Calabar and Uyo, with selected destinations handled through third-party arrangements.",
+  },
+  "how-it-works": {
+    title: "How It Works",
+    description:
+      "How to request courier pickup and delivery in Calabar and Uyo, with availability and fees confirmed before booking.",
+  },
 };
 
 export function generateStaticParams() {
@@ -15,14 +44,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = pageTitles[slug];
 
   if (!title) return {};
-  return { title };
+  return pageMetadata[slug] ?? { title };
 }
 
-export default async function PlaceholderPage({ params }: PageProps) {
+export default async function SitePage({ params }: PageProps) {
   const { slug } = await params;
   const title = pageTitles[slug];
 
   if (!title) notFound();
+
+  if (slug === "about") return <AboutPageContent />;
+  if (slug === "services") return <ServicesPageContent />;
+  if (slug === "coverage") return <CoveragePageContent />;
+  if (slug === "how-it-works") return <HowItWorksPageContent />;
 
   return (
     <section className="page-placeholder" aria-labelledby="page-title">
