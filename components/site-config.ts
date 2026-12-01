@@ -4,10 +4,15 @@ export const primaryNavigation = [
   { label: "Services", href: "/services" },
   { label: "Coverage", href: "/coverage" },
   { label: "How It Works", href: "/how-it-works" },
-  { label: "Partner With Us", href: "/partner-with-us" },
   { label: "Waybill", href: "/waybill" },
   { label: "FAQs", href: "/faqs" },
   { label: "Contact", href: "/contact" },
+] as const;
+
+export const footerNavigation = [
+  ...primaryNavigation.slice(0, 5),
+  { label: "Partner With Us", href: "/partner-with-us" },
+  ...primaryNavigation.slice(5),
 ] as const;
 
 export const directServiceCities = ["Calabar", "Uyo"] as const;

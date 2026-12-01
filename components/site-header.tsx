@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { primaryNavigation } from "@/components/site-config";
-import { WhatsAppButton } from "@/components/whatsapp-button";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -38,7 +37,9 @@ export function SiteHeader() {
           </button>
 
           <div className="site-header__actions">
-            <WhatsAppButton label="Book a Delivery" className="button button--primary" />
+            <Link className="button button--primary" href="/contact">
+              Book a Delivery
+            </Link>
             <Link className="button button--outline" href="/partner-with-us">
               Partner With Us
             </Link>

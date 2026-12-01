@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contactPhone, primaryNavigation, socialLinks } from "@/components/site-config";
+import { contactPhone, footerNavigation, socialLinks } from "@/components/site-config";
 
 export function SiteFooter() {
   return (
@@ -32,7 +32,7 @@ export function SiteFooter() {
         </div>
 
         <nav className="site-footer__navigation" aria-label="Footer navigation">
-          {primaryNavigation.map((item) => (
+          {footerNavigation.map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
