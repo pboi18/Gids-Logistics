@@ -44,8 +44,13 @@ function readText(record: Record<string, unknown>, key: string) {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function notProvided(value: string) {
-  return value || "Not provided";
+function escapeHtml(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }
 
 export async function POST(request: NextRequest) {
@@ -114,18 +119,22 @@ export async function POST(request: NextRequest) {
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const notificationEmail = process.env.ORDER_NOTIFICATION_EMAIL?.trim();
+  const from = process.env.RESEND_FROM_EMAIL?.trim() || "GIDS Logistics <onboarding@resend.dev>";
+  const fromAddress = from.match(/<([^<>]+)>/)?.[1] ?? from;
   const hasApiKey = Boolean(apiKey);
   const hasNotificationEmail = Boolean(notificationEmail);
 
   console.info("[enquiry] Email configuration present:", {
     "RESEND_API_KEY present": hasApiKey,
     "ORDER_NOTIFICATION_EMAIL present": hasNotificationEmail,
+    "from address": fromAddress,
   });
 
   if (!apiKey || !notificationEmail) {
     console.error("[enquiry] Email delivery is not configured.", {
       "RESEND_API_KEY present": hasApiKey,
       "ORDER_NOTIFICATION_EMAIL present": hasNotificationEmail,
+      "from address": fromAddress,
     });
     return NextResponse.json({ error: "Email delivery is not configured." }, { status: 503 });
   }
@@ -136,30 +145,59 @@ export async function POST(request: NextRequest) {
     (option) => option.value === values.paymentPreference,
   )?.label;
   const submittedAt = new Date().toISOString();
-  const emailBody = [
-    `Enquiry type: ${enquiryLabel}`,
-    `Full name: ${values.fullName}`,
-    `Active phone number: ${values.activePhone}`,
-    `Alternative phone number: ${notProvided(values.alternativePhone)}`,
-    `Pickup location: ${notProvided(values.pickupLocation)}`,
-    `Delivery destination: ${notProvided(values.destination)}`,
-    `Full delivery address: ${notProvided(values.deliveryAddress)}`,
-    `Package description / business needs: ${values.packageDescription}`,
-    `Preferred delivery date: ${notProvided(values.preferredDate)}`,
-    `Payment preference: ${selectedPayment ?? "Not provided"}`,
-    `Additional instructions: ${notProvided(values.additionalInstructions)}`,
-    `Submission time (UTC): ${submittedAt}`,
-  ].join(String.fromCharCode(10));
+  const groups = [
+    {
+      heading: "Enquiry details",
+      fields: [
+        ["Enquiry type", enquiryLabel],
+        ["Submission time (UTC)", submittedAt],
+      ],
+    },
+    {
+      heading: "Customer details",
+      fields: [
+        ["Name", values.fullName],
+        ["Phone", values.activePhone],
+        ["Alternative phone", values.alternativePhone],
+      ],
+    },
+    {
+      heading: "Route details",
+      fields: [
+        ["Pickup", values.pickupLocation],
+        ["Destination", values.destination],
+        ["Full address", values.deliveryAddress],
+      ],
+    },
+    {
+      heading: "Package and preferences",
+      fields: [
+        ["Package description", values.packageDescription],
+        ["Preferred date", values.preferredDate],
+        ["Payment preference", selectedPayment ?? ""],
+        ["Additional instructions", values.additionalInstructions],
+      ],
+    },
+  ].map((group) => ({
+    heading: group.heading,
+    fields: group.fields.filter(([, value]) => value.trim()),
+  })).filter((group) => group.fields.length > 0);
+  const text = groups
+    .map(({ heading, fields }) => `${heading}\n${fields.map(([label, value]) => `${label}: ${value}`).join("\n")}`)
+    .join("\n\n");
+  const html = groups
+    .map(({ heading, fields }) => `<h2>${escapeHtml(heading)}</h2><p>${fields.map(([label, value]) => `${escapeHtml(label)}: ${escapeHtml(value)}`).join("<br>")}</p>`)
+    .join("");
 
   const resend = new Resend(apiKey);
-  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim() || "onboarding@resend.dev";
 
   try {
     const { error } = await resend.emails.send({
-      from: `GIDS Logistics <${fromEmail}>`,
+      from,
       to: [notificationEmail],
       subject: `New ${enquiryLabel} - ${safeName}`,
-      text: emailBody,
+      text,
+      html,
     });
 
     if (error) {
@@ -168,6 +206,7 @@ export async function POST(request: NextRequest) {
         message: error.message,
         "RESEND_API_KEY present": hasApiKey,
         "ORDER_NOTIFICATION_EMAIL present": hasNotificationEmail,
+        "from address": fromAddress,
       });
       return NextResponse.json({ error: "Email delivery failed." }, { status: 502 });
     }
@@ -181,8 +220,8 @@ export async function POST(request: NextRequest) {
       ...failure,
       "RESEND_API_KEY present": hasApiKey,
       "ORDER_NOTIFICATION_EMAIL present": hasNotificationEmail,
+      "from address": fromAddress,
     });
     return NextResponse.json({ error: "Email delivery failed." }, { status: 502 });
   }
-
 }
