@@ -1,3 +1,4 @@
+import { Resend } from "resend";
 import { NextResponse, type NextRequest } from "next/server";
 import {
   enquiryTypeOptions,
@@ -113,17 +114,23 @@ export async function POST(request: NextRequest) {
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const notificationEmail = process.env.ORDER_NOTIFICATION_EMAIL?.trim();
-  const missingVariables = [
-    !apiKey ? "RESEND_API_KEY" : "",
-    !notificationEmail ? "ORDER_NOTIFICATION_EMAIL" : "",
-  ].filter(Boolean);
+  const hasApiKey = Boolean(apiKey);
+  const hasNotificationEmail = Boolean(notificationEmail);
 
-  if (missingVariables.length > 0) {
-    console.error(`[enquiry] Missing required environment variables: ${missingVariables.join(", ")}.`);
+  console.info("[enquiry] Email configuration present:", {
+    "RESEND_API_KEY present": hasApiKey,
+    "ORDER_NOTIFICATION_EMAIL present": hasNotificationEmail,
+  });
+
+  if (!apiKey || !notificationEmail) {
+    console.error("[enquiry] Email delivery is not configured.", {
+      "RESEND_API_KEY present": hasApiKey,
+      "ORDER_NOTIFICATION_EMAIL present": hasNotificationEmail,
+    });
     return NextResponse.json({ error: "Email delivery is not configured." }, { status: 503 });
   }
 
-  const safeName = values.fullName.replace(/[\r\n]+/g, " ").slice(0, 120).trim();
+  const safeName = values.fullName.replaceAll("\r", " ").replaceAll("\n", " ").slice(0, 120).trim();
   const enquiryLabel = enquiryTypeOptions.find((option) => option.value === values.type)?.label ?? values.type;
   const selectedPayment = paymentPreferenceOptions.find(
     (option) => option.value === values.paymentPreference,
@@ -142,34 +149,40 @@ export async function POST(request: NextRequest) {
     `Payment preference: ${selectedPayment ?? "Not provided"}`,
     `Additional instructions: ${notProvided(values.additionalInstructions)}`,
     `Submission time (UTC): ${submittedAt}`,
-  ].join("\n");
+  ].join(String.fromCharCode(10));
+
+  const resend = new Resend(apiKey);
+  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim() || "onboarding@resend.dev";
 
   try {
-    const resendResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: `GIDS Logistics <${notificationEmail}>`,
-        to: [notificationEmail],
-        subject: `New ${enquiryLabel} - ${safeName}`,
-        text: emailBody,
-      }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(10_000),
+    const { error } = await resend.emails.send({
+      from: `GIDS Logistics <${fromEmail}>`,
+      to: [notificationEmail],
+      subject: `New ${enquiryLabel} - ${safeName}`,
+      text: emailBody,
     });
 
-    if (!resendResponse.ok) {
-      console.error(`[enquiry] Resend returned HTTP ${resendResponse.status} while sending a notification.`);
+    if (error) {
+      console.error("[enquiry] Resend delivery failed:", {
+        name: error.name,
+        message: error.message,
+        "RESEND_API_KEY present": hasApiKey,
+        "ORDER_NOTIFICATION_EMAIL present": hasNotificationEmail,
+      });
       return NextResponse.json({ error: "Email delivery failed." }, { status: 502 });
     }
 
     return NextResponse.json({ ok: true });
   } catch (error) {
-    const reason = error instanceof Error ? error.message : "Unknown error";
-    console.error(`[enquiry] Could not send the notification through Resend: ${reason}`);
+    const failure = error instanceof Error
+      ? { name: error.name, message: error.message }
+      : { name: "UnknownError", message: String(error) };
+    console.error("[enquiry] Resend delivery failed:", {
+      ...failure,
+      "RESEND_API_KEY present": hasApiKey,
+      "ORDER_NOTIFICATION_EMAIL present": hasNotificationEmail,
+    });
     return NextResponse.json({ error: "Email delivery failed." }, { status: 502 });
   }
+
 }

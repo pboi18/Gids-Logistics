@@ -410,10 +410,6 @@ const faqEntries: FaqEntry[] = [
     link: { phrase: "Waybill page", href: "/waybill" },
   },
   {
-    question: "What are your operating hours?",
-    answer: "Please call or message us on WhatsApp to confirm availability.",
-  },
-  {
     question: "What happens if a delivery can't be completed?",
     answer: "Please contact us and we'll discuss the situation with you.",
   },

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
-export const SITE_ORIGIN = "https://www.gidslogistics.com";
+export const SITE_ORIGIN = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://gids-logistics.vercel.app"
+).replace(/\/+$/, "");
 export const HERO_IMAGE_PATH = "/images/gids-hero-banner.jpg";
 export const HERO_IMAGE_ALT = "GIDS Logistics delivery rider with a motorcycle";
 export const HOME_PAGE_TITLE = "Courier & Delivery in Calabar & Uyo | GIDS Logistics";
@@ -70,11 +72,7 @@ export const primaryNavigation = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-export const footerNavigation = [
-  ...primaryNavigation.slice(0, 5),
-  { label: "Partner With Us", href: "/partner-with-us" },
-  ...primaryNavigation.slice(5),
-] as const;
+export const footerNavigation = [...primaryNavigation] as const;
 
 export const directServiceCities = ["Calabar", "Uyo"] as const;
 export const cashOnDeliveryCity = "Calabar" as const;

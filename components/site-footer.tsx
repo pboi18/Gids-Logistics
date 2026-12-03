@@ -16,7 +16,7 @@ export function SiteFooter() {
         <div className="site-footer__contact">
           <a href={`tel:${contactPhone}`}>{contactPhone}</a>
           <a
-            href={`https://wa.me/${whatsappPhone}`}
+            href={`https://wa.me/${whatsappPhone}?text=${encodeURIComponent("Hello GIDS Logistics, I would like to make an enquiry.")}`}
             target="_blank"
             rel="noopener noreferrer"
           >
