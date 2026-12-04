@@ -19,7 +19,7 @@ const localBusinessJsonLd = {
   name: "GIDS Logistics",
   telephone: "+2349035775815",
   url: SITE_ORIGIN,
-  logo: `${SITE_ORIGIN}/images/gids-logo.jpg`,
+  logo: `${SITE_ORIGIN}/gids-icon.png`,
   sameAs: socialLinks.map((social) => social.href),
   areaServed: directServiceCities.map((name) => ({ "@type": "City", name })),
 };
@@ -33,7 +33,6 @@ export const metadata: Metadata = {
   description: HOME_PAGE_DESCRIPTION,
   openGraph: homeSeo.openGraph,
   twitter: homeSeo.twitter,
-  icons: { icon: "/favicon.jpg" },
 };
 
 export const viewport: Viewport = {

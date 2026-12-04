@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -14,13 +15,19 @@ export function SiteHeader() {
       <div className="site-header__inner">
         <div className="site-header__top">
           <Link
-            className="wordmark"
+            className="site-header__logo-link"
             href="/"
             aria-label="GIDS Logistics home"
             onClick={() => setIsMenuOpen(false)}
           >
-            <span className="wordmark__name">GIDS</span>
-            <span className="wordmark__descriptor">LOGISTICS</span>
+            <Image
+              className="site-logo"
+              src="/gids-logo-light.png"
+              alt="GIDS Logistics"
+              width={240}
+              height={64}
+              priority
+            />
           </Link>
 
           <button

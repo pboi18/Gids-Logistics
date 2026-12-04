@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Star } from "lucide-react";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 
 const serviceCards = [
@@ -202,6 +203,48 @@ function PartnershipsSection() {
   );
 }
 
+const customerTestimonials = [
+  {
+    name: "Fortune Ojong",
+    quote:
+      "They offer The best logistics service ever!! The best part is their sincerity, if the rider won't be able to meet up.. they let you know before hand. Their deliveries are swift and very affordable. I highly recommend!!",
+  },
+  {
+    name: "Tolulope Oluwanifemi",
+    quote: "It's reliable and trustworthy",
+  },
+];
+
+function TestimonialsSection() {
+  return (
+    <section className="home-section home-section--light testimonials" aria-labelledby="testimonials-title">
+      <div className="home-container">
+        <div className="section-heading">
+          <h2 id="testimonials-title">What customers say</h2>
+        </div>
+        <div className="testimonial-grid">
+          {customerTestimonials.map((testimonial) => (
+            <article className="testimonial-card" key={testimonial.name}>
+              <div className="testimonial-card__rating" role="img" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }, (_, index) => (
+                  <Star key={index} aria-hidden="true" fill="currentColor" />
+                ))}
+              </div>
+              <blockquote>
+                <p>{testimonial.quote}</p>
+              </blockquote>
+              <footer className="testimonial-card__footer">
+                <span className="testimonial-card__name">{testimonial.name}</span>
+                <span className="testimonial-card__source">Google review</span>
+              </footer>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function FinalCallToAction() {
   return (
     <section className="home-section home-section--light final-cta" aria-labelledby="final-cta-title">
@@ -228,6 +271,7 @@ export function HomePage() {
       <SameDaySection />
       <CoverageSection />
       <PartnershipsSection />
+      <TestimonialsSection />
       <FinalCallToAction />
     </div>
   );
