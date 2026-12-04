@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { contactPhone, footerNavigation, socialLinks, whatsappPhone } from "@/components/site-config";
 
@@ -6,9 +7,14 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer__inner">
         <div className="site-footer__brand">
-          <Link className="wordmark wordmark--footer" href="/" aria-label="GIDS Logistics home">
-            <span className="wordmark__name">GIDS</span>
-            <span className="wordmark__descriptor">LOGISTICS</span>
+          <Link className="site-footer__logo-link" href="/" aria-label="GIDS Logistics home">
+            <Image
+              className="site-logo"
+              src="/gids-logo-dark.png"
+              alt="GIDS Logistics"
+              width={240}
+              height={64}
+            />
           </Link>
           <p className="site-footer__handle">@gidslogistics</p>
         </div>
