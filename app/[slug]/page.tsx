@@ -10,7 +10,7 @@ import {
   FaqPageContent,
 } from "@/components/information-pages";
 import { ContactPageContent } from "@/components/contact-page";
-import { isEnquiryType } from "@/components/enquiry-form-shared";
+import { isEnquiryType, sanitizeReferral } from "@/components/enquiry-form-shared";
 import { createNotFoundMetadata, createSeoMetadata, pageTitles } from "@/components/site-config";
 
 type PageProps = {
@@ -83,7 +83,18 @@ export default async function SitePage({ params, searchParams }: PageProps) {
     const query = await searchParams;
     const requestedType = Array.isArray(query.type) ? query.type[0] : query.type;
     const initialType = isEnquiryType(requestedType) ? requestedType : "delivery";
-    return <ContactPageContent key={initialType} initialType={initialType} />;
+    const requestedReferral = Array.isArray(query.ref) ? query.ref[0] : query.ref;
+    const initialReferral =
+      typeof requestedReferral === "string"
+        ? sanitizeReferral(requestedReferral).slice(0, 100)
+        : "";
+    return (
+      <ContactPageContent
+        key={`${initialType}:${initialReferral}`}
+        initialType={initialType}
+        initialReferral={initialReferral}
+      />
+    );
   }
 
   if (slug === "about") return <AboutPageContent />;

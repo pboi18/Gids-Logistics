@@ -6,6 +6,7 @@ import {
   enquiryTypeOptions,
   initialEnquiryValues,
   paymentPreferenceOptions,
+  sanitizeReferral,
   validateEnquiry,
   type EnquiryErrors,
   type EnquiryFormValues,
@@ -14,6 +15,7 @@ import {
 
 type OrderEnquiryFormProps = {
   initialType: EnquiryType;
+  initialReferral: string;
 };
 
 function FieldError({ id, message }: { id: string; message?: string }) {
@@ -25,8 +27,8 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export function OrderEnquiryForm({ initialType }: OrderEnquiryFormProps) {
-  const [values, setValues] = useState(() => initialEnquiryValues(initialType));
+export function OrderEnquiryForm({ initialType, initialReferral }: OrderEnquiryFormProps) {
+  const [values, setValues] = useState(() => initialEnquiryValues(initialType, initialReferral));
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -36,12 +38,14 @@ export function OrderEnquiryForm({ initialType }: OrderEnquiryFormProps) {
   const paymentLabel = paymentPreferenceOptions.find(
     (option) => option.value === values.paymentPreference,
   )?.label;
+  const referral = sanitizeReferral(values.referral);
   const whatsappMessage = [
     "GIDS Logistics enquiry",
     `Enquiry type: ${enquiryLabel}`,
     `Full name: ${values.fullName || "Not provided"}`,
     `Active phone number: ${values.activePhone || "Not provided"}`,
     `Alternative phone number: ${values.alternativePhone || "Not provided"}`,
+    ...(referral ? [`Referred by: ${referral}`] : []),
     `Pickup location: ${values.pickupLocation || "Not provided"}`,
     `Delivery destination: ${values.destination || "Not provided"}`,
     `Full delivery address: ${values.deliveryAddress || "Not provided"}`,
@@ -293,6 +297,22 @@ export function OrderEnquiryForm({ initialType }: OrderEnquiryFormProps) {
             aria-describedby={errors.preferredDate ? "preferred-date-error" : undefined}
           />
           <FieldError id="preferred-date-error" message={errors.preferredDate} />
+        </div>
+
+        <div className="enquiry-field">
+          <label htmlFor="referral">Who referred you? <span>(optional)</span></label>
+          <input
+            id="referral"
+            name="referral"
+            type="text"
+            maxLength={100}
+            placeholder="Name or phone number of the person who referred you"
+            value={values.referral}
+            onChange={handleChange}
+            aria-invalid={Boolean(errors.referral)}
+            aria-describedby={errors.referral ? "referral-error" : undefined}
+          />
+          <FieldError id="referral-error" message={errors.referral} />
         </div>
 
         <div className="enquiry-field">

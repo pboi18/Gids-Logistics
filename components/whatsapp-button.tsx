@@ -25,6 +25,7 @@ export function WhatsAppButton({
     `Destination: ${destination}`,
     `Package type: ${packageType}`,
     `Preferred date: ${preferredDate}`,
+    "Referred by (if any): ",
   ].join("\n");
   const href = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`;
 

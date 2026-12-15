@@ -5,6 +5,7 @@ import {
   isEnquiryType,
   isPaymentPreference,
   paymentPreferenceOptions,
+  sanitizeReferral,
   validateEnquiry,
   type EnquiryFormValues,
 } from "@/components/enquiry-form-shared";
@@ -107,6 +108,7 @@ export async function POST(request: NextRequest) {
     deliveryAddress: readText(body, "deliveryAddress"),
     packageDescription: readText(body, "packageDescription"),
     preferredDate: readText(body, "preferredDate"),
+    referral: sanitizeReferral(readText(body, "referral")),
     paymentPreference: isPaymentPreference(paymentValue) ? paymentValue : "",
     additionalInstructions: readText(body, "additionalInstructions"),
     websiteUrl: "",
@@ -159,6 +161,7 @@ export async function POST(request: NextRequest) {
         ["Name", values.fullName],
         ["Phone", values.activePhone],
         ["Alternative phone", values.alternativePhone],
+        ["Referred by", values.referral],
       ],
     },
     {

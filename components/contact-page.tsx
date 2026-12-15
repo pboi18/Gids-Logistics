@@ -5,9 +5,10 @@ import type { EnquiryType } from "@/components/enquiry-form-shared";
 
 type ContactPageContentProps = {
   initialType: EnquiryType;
+  initialReferral: string;
 };
 
-export function ContactPageContent({ initialType }: ContactPageContentProps) {
+export function ContactPageContent({ initialType, initialReferral }: ContactPageContentProps) {
   return (
     <div className="contact-page">
       <header className="content-hero home-section--dark">
@@ -39,7 +40,7 @@ export function ContactPageContent({ initialType }: ContactPageContentProps) {
 
       <section className="home-section home-section--light contact-enquiry" aria-label="Order and enquiry form">
         <div className="home-container contact-enquiry__inner">
-          <OrderEnquiryForm initialType={initialType} />
+          <OrderEnquiryForm initialType={initialType} initialReferral={initialReferral} />
           <p className="contact-enquiry__privacy">
             We use your details only to process your delivery request.
           </p>
