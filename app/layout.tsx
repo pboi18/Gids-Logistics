@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: homeSeo.openGraph,
   twitter: homeSeo.twitter,
   other: {
-    "business-profile-verification": "xsuck99J4AGBks_pD2UVMQZHZekWqn-BixaFRzeEI3M",
+    "business-profile-verification": "UunfGiIxy_B9OqFK3905rnaOLUzmu0Ula_orFZsGfUc",
   },
 };
 

@@ -26,6 +26,7 @@ export type EnquiryFormValues = {
   deliveryAddress: string;
   packageDescription: string;
   preferredDate: string;
+  referral: string;
   paymentPreference: PaymentPreference | "";
   additionalInstructions: string;
   websiteUrl: string;
@@ -33,7 +34,14 @@ export type EnquiryFormValues = {
 
 export type EnquiryErrors = Partial<Record<keyof EnquiryFormValues, string>>;
 
-export const initialEnquiryValues = (type: EnquiryType): EnquiryFormValues => ({
+export function sanitizeReferral(value: string) {
+  return value
+    .replace(/[\u0000-\u001F\u007F-\u009F]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export const initialEnquiryValues = (type: EnquiryType, referral = ""): EnquiryFormValues => ({
   type,
   fullName: "",
   activePhone: "",
@@ -43,6 +51,7 @@ export const initialEnquiryValues = (type: EnquiryType): EnquiryFormValues => ({
   deliveryAddress: "",
   packageDescription: "",
   preferredDate: "",
+  referral: sanitizeReferral(referral).slice(0, 100),
   paymentPreference: "",
   additionalInstructions: "",
   websiteUrl: "",
@@ -102,6 +111,7 @@ export function validateEnquiry(values: EnquiryFormValues): EnquiryErrors {
     destination: 180,
     deliveryAddress: 800,
     packageDescription: 1600,
+    referral: 100,
     additionalInstructions: 2000,
   };
 
